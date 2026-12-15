@@ -44,7 +44,9 @@
     ?.addEventListener("click", () => setShare(false));
 
   const shareLinks = shareDrawer?.querySelectorAll("a");
-  const pageUrl = encodeURIComponent(window.location.href);
+  const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
+  const shareUrl = canonicalUrl || window.location.href;
+  const pageUrl = encodeURIComponent(shareUrl);
   if (shareLinks?.[0])
     shareLinks[0].href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
   if (shareLinks?.[1])
@@ -57,13 +59,13 @@
   );
   copyButton?.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl);
       copyButton.textContent = "✓";
       window.setTimeout(() => {
         copyButton.textContent = "⧉";
       }, 1800);
     } catch {
-      window.prompt("Copy this page link:", window.location.href);
+      window.prompt("Copy this page link:", shareUrl);
     }
   });
 
